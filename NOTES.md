@@ -14,3 +14,9 @@
 - Created `public/index.html` with the sample HTML page (html/head/title/body/h1/p/a).
 - Served it: `cd public && python3 -m http.server 8888 --bind ::` — needed `--bind ::` because `localhost` resolves to IPv6 here.
 - CLI test checks `GET http://localhost:8888/` returns the page.
+
+### 3. CSS
+- Lesson: https://www.boot.dev/lessons/97743251-f8c6-4865-b6ad-82384629a73a
+- Status: done ✅
+- Added `public/styles.css` with the course's dark theme and linked it from `index.html` via `<link rel="stylesheet" href="/styles.css" />`.
+- CLI test checks `GET http://localhost:8888/styles.css`.
