@@ -1,13 +1,11 @@
-from textnode import TextNode, TextType
+from pathlib import Path
+
+from copy_static import copy_contents
 
 
 def main():
-    node = TextNode(
-        "This is some anchor text",
-        TextType.LINK,
-        "https://www.boot.dev",
-    )
-    print(node)
+    root = Path(__file__).resolve().parent.parent
+    copy_contents(str(root / "static"), str(root / "public"))
 
 
 if __name__ == "__main__":
