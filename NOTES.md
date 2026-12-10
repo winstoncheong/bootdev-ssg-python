@@ -39,3 +39,19 @@
 - Build order is *not* runtime order: solve pieces with unit tests first, assemble at the end.
 
 Note: lessons 4–6 have no CLI test (`bootdev run` reports "unsupported lesson type"); click Next in the browser to mark them complete on the account the CLI is logged into (@nearpizza87).
+
+## Chapter 2 — Nodes
+
+### 1. TextNode ✅
+- `main.sh` runs `python3 src/main.py`; `src/main.py` prints a dummy TextNode.
+- `src/textnode.py`: `TextType` enum (text/bold/italic/code/link/image) + `TextNode(text, text_type, url=None)` with `__eq__` and `__repr__` (uses `text_type.value`).
+- Removed the HTML/CSS from `public/` (no longer needed).
+
+### 2. TextNode Tests ✅
+- `test.sh` runs `python3 -m unittest discover -s src`; `src/test_textnode.py` covers equality and repr.
+
+### 3. HTMLNode ✅
+- `src/htmlnode.py`: `HTMLNode(tag=None, value=None, children=None, props=None)`, `to_html()` raises `NotImplementedError`, `props_to_html()` emits ` key="value"` pairs with leading spaces, `__repr__`.
+
+### 4. LeafNode ✅
+- `src/leafnode.py`: requires tag + value, no children; renders `<tag props>value</tag>` or raw text when tag is None; raises `ValueError` when value is None.
