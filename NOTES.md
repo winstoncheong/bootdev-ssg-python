@@ -120,3 +120,7 @@ Note: lessons 4–6 have no CLI test (`bootdev run` reports "unsupported lesson 
 - Repo made public; GitHub Pages enabled from `main` / `docs`.
 - Live site: https://winstoncheong.github.io/bootdev-ssg-python/
 - CLI `base_url` pointed at live URL for the tests, then reset.
+
+### 6. Submit Your Repository! ✅ (code done; browser submission pending)
+- Read-only/browser-only lesson: submit https://github.com/winstoncheong/bootdev-ssg-python in the browser to complete it.
+- Course complete: 26 lessons, 73 unit tests passing, site deployed.
