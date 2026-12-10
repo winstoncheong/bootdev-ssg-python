@@ -55,3 +55,10 @@ Note: lessons 4–6 have no CLI test (`bootdev run` reports "unsupported lesson 
 
 ### 4. LeafNode ✅
 - `src/leafnode.py`: requires tag + value, no children; renders `<tag props>value</tag>` or raw text when tag is None; raises `ValueError` when value is None.
+
+### 5. ParentNode ✅
+- `src/parentnode.py`: requires tag + children, no value; recursive `to_html()` joins rendered children between opening/closing tags; `ValueError` on missing tag or children.
+
+### 6. TextNode to HTMLNode ✅
+- `text_node_to_html_node()` in `src/textnode.py` maps each `TextType` to a `LeafNode`: text→raw, bold→`b`, italic→`i`, code→`code`, link→`a` with `href`, image→`img` with `src`/`alt`; raises `ValueError` on unknown type.
+- Test suite now has 29 tests, all passing.
