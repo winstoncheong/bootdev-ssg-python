@@ -5,6 +5,7 @@ from blocks import (
     block_to_block_type,
     markdown_to_blocks,
     markdown_to_html_node,
+    extract_title,
 )
 
 
@@ -172,6 +173,23 @@ the **same** even with inline stuff
             markdown_to_html_node("1. one\n2. two").to_html(),
             "<div><ol><li>one</li><li>two</li></ol></div>",
         )
+
+
+class TestExtractTitle(unittest.TestCase):
+    def test_extract_title(self):
+        self.assertEqual(extract_title("# Hello"), "Hello")
+
+    def test_extract_title_strips_whitespace(self):
+        self.assertEqual(extract_title("  #   Hello World  "), "Hello World")
+
+    def test_extract_title_ignores_deeper_headings(self):
+        self.assertEqual(
+            extract_title("## Subtitle\n# Real Title"), "Real Title"
+        )
+
+    def test_extract_title_missing(self):
+        with self.assertRaises(ValueError):
+            extract_title("no heading here")
 
 
 if __name__ == "__main__":

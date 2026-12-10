@@ -20,6 +20,14 @@ def markdown_to_blocks(markdown: str) -> list[str]:
     return [block.strip() for block in blocks if block.strip()]
 
 
+def extract_title(markdown: str) -> str:
+    for line in markdown.split("\n"):
+        line = line.strip()
+        if line.startswith("# "):
+            return line[2:].strip()
+    raise ValueError("Markdown has no h1 heading")
+
+
 def block_to_block_type(block: str) -> BlockType:
     if _is_heading(block):
         return BlockType.HEADING
