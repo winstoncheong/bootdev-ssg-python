@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 
 from blocks import extract_title, markdown_to_html_node
@@ -22,3 +23,20 @@ def generate_page(from_path: str, template_path: str, dest_path: str) -> None:
     destination = Path(dest_path)
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_text(output, encoding="utf-8")
+
+
+def generate_pages_recursive(
+    dir_path_content: str, template_path: str, dest_dir_path: str
+) -> None:
+    for entry in os.listdir(dir_path_content):
+        content_path = os.path.join(dir_path_content, entry)
+        if os.path.isfile(content_path):
+            if entry.endswith(".md"):
+                dest_path = os.path.join(
+                    dest_dir_path, entry.replace(".md", ".html")
+                )
+                generate_page(content_path, template_path, dest_path)
+        else:
+            generate_pages_recursive(
+                content_path, template_path, os.path.join(dest_dir_path, entry)
+            )
