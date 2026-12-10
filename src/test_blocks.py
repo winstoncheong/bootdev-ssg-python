@@ -1,6 +1,6 @@
 import unittest
 
-from blocks import markdown_to_blocks
+from blocks import BlockType, block_to_block_type, markdown_to_blocks
 
 
 class TestMarkdownToBlocks(unittest.TestCase):
@@ -33,3 +33,80 @@ This is the same paragraph on a new line
     def test_empty_input(self):
         self.assertEqual(markdown_to_blocks(""), [])
         self.assertEqual(markdown_to_blocks("\n\n  \n"), [])
+
+
+class TestBlockToBlockType(unittest.TestCase):
+    def test_heading(self):
+        for level in range(1, 7):
+            with self.subTest(level=level):
+                self.assertEqual(
+                    block_to_block_type("#" * level + " Heading"),
+                    BlockType.HEADING,
+                )
+
+    def test_seven_hashes_is_paragraph(self):
+        self.assertEqual(
+            block_to_block_type("####### not a heading"),
+            BlockType.PARAGRAPH,
+        )
+
+    def test_heading_requires_space(self):
+        self.assertEqual(
+            block_to_block_type("#Heading"), BlockType.PARAGRAPH
+        )
+
+    def test_code(self):
+        self.assertEqual(
+            block_to_block_type("```\nprint('hi')\n```"), BlockType.CODE
+        )
+
+    def test_unclosed_code_is_paragraph(self):
+        self.assertEqual(
+            block_to_block_type("```\nprint('hi')"), BlockType.PARAGRAPH
+        )
+
+    def test_quote(self):
+        self.assertEqual(
+            block_to_block_type("> quote\n>second line"), BlockType.QUOTE
+        )
+
+    def test_partial_quote_is_paragraph(self):
+        self.assertEqual(
+            block_to_block_type("> quote\nnot a quote"),
+            BlockType.PARAGRAPH,
+        )
+
+    def test_unordered_list(self):
+        self.assertEqual(
+            block_to_block_type("- one\n- two"), BlockType.UNORDERED_LIST
+        )
+
+    def test_unordered_list_requires_space(self):
+        self.assertEqual(
+            block_to_block_type("-one\n-two"), BlockType.PARAGRAPH
+        )
+
+    def test_ordered_list(self):
+        self.assertEqual(
+            block_to_block_type("1. one\n2. two\n3. three"),
+            BlockType.ORDERED_LIST,
+        )
+
+    def test_ordered_list_must_start_at_one(self):
+        self.assertEqual(
+            block_to_block_type("2. two\n3. three"), BlockType.PARAGRAPH
+        )
+
+    def test_ordered_list_must_increment(self):
+        self.assertEqual(
+            block_to_block_type("1. one\n3. three"), BlockType.PARAGRAPH
+        )
+
+    def test_paragraph(self):
+        self.assertEqual(
+            block_to_block_type("just a paragraph"), BlockType.PARAGRAPH
+        )
+
+
+if __name__ == "__main__":
+    unittest.main()
