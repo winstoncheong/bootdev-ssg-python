@@ -81,3 +81,18 @@ Note: lessons 4–6 have no CLI test (`bootdev run` reports "unsupported lesson 
 ### 5. Text to TextNodes ✅
 - `text_to_textnodes(text)` chains: images → links → `**bold**` → `_italic_` → `` `code` ``. Splitting images/links first protects their contents from delimiter splitting.
 - Test suite now has 47 tests, all passing.
+
+## Chapter 4 — Blocks
+
+### 1. Split Blocks ✅
+- `src/blocks.py`: `markdown_to_blocks(markdown)` splits on `\n\n`, strips each block, drops empty ones.
+
+### 2. Block Types ✅
+- `BlockType` enum: paragraph / heading / code / quote / unordered_list / ordered_list.
+- `block_to_block_type(block)`: heading is 1–6 `#` + space; code must start with "```\n" and end with "```"; quote lines start with `>`; UL lines start with `- `; OL lines must start at 1 and increment by 1.
+
+### 3. Block to HTML ✅
+- `markdown_to_html_node(markdown)` splits blocks, converts each via type-specific helper, and wraps all in a root `ParentNode("div", ...)`.
+- `text_to_children(text)` reuses `text_to_textnodes()` + `text_node_to_html_node()`.
+- Paragraph lines joined with spaces; code blocks skip inline parsing (`block[4:-3]` keeps the trailing newline); quote strips `>`; lists build `li` children.
+- Test suite now has 69 tests, all passing.
