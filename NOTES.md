@@ -20,3 +20,22 @@
 - Status: done ✅
 - Added `public/styles.css` with the course's dark theme and linked it from `index.html` via `<link rel="stylesheet" href="/styles.css" />`.
 - CLI test checks `GET http://localhost:8888/styles.css`.
+
+### 4. Markdown
+- Lesson: https://www.boot.dev/lessons/a4ce7d19-ffe6-4bc2-91ff-7b3993587dbf
+- Status: read (browser-only, no CLI test)
+- The SSG's main job: turn Markdown files into HTML. Input: `content/*.md`, output: `public/*.html`.
+
+### 5. Cheat Sheet
+- Lesson: https://www.boot.dev/lessons/220f456c-ad0b-4455-a236-31f4ebab3bc5
+- Status: read (browser-only, no CLI test)
+- Syntax reference to keep handy: headings `#`, bold `**`, italics `_`, links `[text](url)`, images `![alt](url)`, `-` lists, `1.` ordered lists, `>` quotes, triple-backtick code blocks.
+
+### 6. Architecture
+- Lesson: https://www.boot.dev/lessons/6c2c490e-bab6-4a96-9392-fd4621f084bb
+- Status: read (browser-only, no CLI test)
+- Flow: `content/*.md` + root `template.html` → Python in `src/` → `public/*.html` → `python3 -m http.server 8888`.
+- Generator runtime order: wipe `public/`, copy static assets, generate one HTML page per Markdown file (split into blocks → HTMLNode trees → inline TextNodes → HTMLNodes), wrap all nodes in a parent, recursively `to_html()`, inject into template, write files.
+- Build order is *not* runtime order: solve pieces with unit tests first, assemble at the end.
+
+Note: lessons 4–6 have no CLI test (`bootdev run` reports "unsupported lesson type"); click Next in the browser to mark them complete on the account the CLI is logged into (@nearpizza87).

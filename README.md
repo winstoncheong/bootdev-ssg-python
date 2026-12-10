@@ -4,7 +4,7 @@ Working through [Boot.dev's SSG course](https://www.boot.dev/courses/build-stati
 
 Course structure: 5 chapters, 26 lessons.
 
-- [ ] Chapter 1 — Static Sites (6 lessons)
+- [x] Chapter 1 — Static Sites (6 lessons — 3 CLI lessons passed, 3 read-only)
 - [ ] Chapter 2 — Nodes (6 lessons)
 - [ ] Chapter 3 — Inline (5 lessons)
 - [ ] Chapter 4 — Blocks (3 lessons)
