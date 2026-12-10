@@ -4,6 +4,8 @@ from inline_markdown import (
     extract_markdown_images,
     extract_markdown_links,
     split_nodes_delimiter,
+    split_nodes_image,
+    split_nodes_link,
 )
 from textnode import TextNode, TextType
 
@@ -115,6 +117,73 @@ class TestExtractMarkdown(unittest.TestCase):
     def test_no_matches(self):
         self.assertEqual(extract_markdown_images("plain text"), [])
         self.assertEqual(extract_markdown_links("plain text"), [])
+
+
+class TestSplitImagesAndLinks(unittest.TestCase):
+    def test_split_images(self):
+        node = TextNode(
+            "This is text with an ![image](https://i.imgur.com/zjjcJKZ.png) "
+            "and another ![second image](https://i.imgur.com/3elNhQu.png)",
+            TextType.TEXT,
+        )
+        self.assertEqual(
+            split_nodes_image([node]),
+            [
+                TextNode("This is text with an ", TextType.TEXT),
+                TextNode(
+                    "image", TextType.IMAGE, "https://i.imgur.com/zjjcJKZ.png"
+                ),
+                TextNode(" and another ", TextType.TEXT),
+                TextNode(
+                    "second image",
+                    TextType.IMAGE,
+                    "https://i.imgur.com/3elNhQu.png",
+                ),
+            ],
+        )
+
+    def test_split_links(self):
+        node = TextNode(
+            "This is text with a link [to boot dev](https://www.boot.dev) "
+            "and [to youtube](https://www.youtube.com/@bootdotdev)",
+            TextType.TEXT,
+        )
+        self.assertEqual(
+            split_nodes_link([node]),
+            [
+                TextNode("This is text with a link ", TextType.TEXT),
+                TextNode("to boot dev", TextType.LINK, "https://www.boot.dev"),
+                TextNode(" and ", TextType.TEXT),
+                TextNode(
+                    "to youtube",
+                    TextType.LINK,
+                    "https://www.youtube.com/@bootdotdev",
+                ),
+            ],
+        )
+
+    def test_split_images_only_text(self):
+        node = TextNode("plain text", TextType.TEXT)
+        self.assertEqual(split_nodes_image([node]), [node])
+
+    def test_split_links_ignores_images(self):
+        node = TextNode(
+            "![alt](img.png) and [anchor](https://www.boot.dev)",
+            TextType.TEXT,
+        )
+        result = split_nodes_link([node])
+        self.assertEqual(
+            result,
+            [
+                TextNode("![alt](img.png) and ", TextType.TEXT),
+                TextNode("anchor", TextType.LINK, "https://www.boot.dev"),
+            ],
+        )
+
+    def test_non_text_node_passthrough(self):
+        bold = TextNode("bold", TextType.BOLD)
+        self.assertEqual(split_nodes_image([bold]), [bold])
+        self.assertEqual(split_nodes_link([bold]), [bold])
 
 
 if __name__ == "__main__":

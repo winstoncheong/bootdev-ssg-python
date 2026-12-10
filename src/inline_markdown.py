@@ -34,3 +34,46 @@ def extract_markdown_images(text: str) -> list[tuple[str, str]]:
 
 def extract_markdown_links(text: str) -> list[tuple[str, str]]:
     return re.findall(r"(?<!!)\[(.*?)\]\((.*?)\)", text)
+
+
+def _split_nodes_by_markdown(
+    old_nodes: list[TextNode],
+    extractor,
+    text_type: TextType,
+) -> list[TextNode]:
+    new_nodes: list[TextNode] = []
+    for old_node in old_nodes:
+        if old_node.text_type != TextType.TEXT:
+            new_nodes.append(old_node)
+            continue
+
+        text = old_node.text
+        matches = extractor(text)
+        if not matches:
+            new_nodes.append(old_node)
+            continue
+
+        for label, url in matches:
+            marker = f"![{label}]({url})" if text_type == TextType.IMAGE else f"[{label}]({url})"
+            before, _, after = text.partition(marker)
+            if before:
+                new_nodes.append(TextNode(before, TextType.TEXT))
+            new_nodes.append(TextNode(label, text_type, url))
+            text = after
+
+        if text:
+            new_nodes.append(TextNode(text, TextType.TEXT))
+
+    return new_nodes
+
+
+def split_nodes_image(old_nodes: list[TextNode]) -> list[TextNode]:
+    return _split_nodes_by_markdown(
+        old_nodes, extract_markdown_images, TextType.IMAGE
+    )
+
+
+def split_nodes_link(old_nodes: list[TextNode]) -> list[TextNode]:
+    return _split_nodes_by_markdown(
+        old_nodes, extract_markdown_links, TextType.LINK
+    )
