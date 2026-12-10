@@ -6,7 +6,7 @@ Course structure: 5 chapters, 26 lessons.
 
 - [x] Chapter 1 — Static Sites (6 lessons — 3 CLI lessons passed, 3 read-only)
 - [x] Chapter 2 — Nodes (6 lessons — all CLI tests passed)
-- [ ] Chapter 3 — Inline (5 lessons)
+- [x] Chapter 3 — Inline (5 lessons — 4 CLI lessons passed, 1 read-only)
 - [ ] Chapter 4 — Blocks (3 lessons)
 - [ ] Chapter 5 — Website (6 lessons)
 

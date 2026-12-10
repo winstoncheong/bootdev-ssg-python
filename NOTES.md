@@ -62,3 +62,22 @@ Note: lessons 4–6 have no CLI test (`bootdev run` reports "unsupported lesson 
 ### 6. TextNode to HTMLNode ✅
 - `text_node_to_html_node()` in `src/textnode.py` maps each `TextType` to a `LeafNode`: text→raw, bold→`b`, italic→`i`, code→`code`, link→`a` with `href`, image→`img` with `src`/`alt`; raises `ValueError` on unknown type.
 - Test suite now has 29 tests, all passing.
+
+## Chapter 3 — Inline
+
+### 1. Split Delimiter ✅
+- `src/inline_markdown.py`: `split_nodes_delimiter(old_nodes, delimiter, text_type)` splits only `TextType.TEXT` nodes, passes others through, raises `ValueError` on unclosed delimiter, skips empty sections.
+
+### 2. Regex ✅
+- Read-only lesson (no CLI test). Useful patterns: `re.findall(r"\d{3}-\d{3}-\d{4}", ...)`, capture groups `(.*?)`, negative lookbehind `(?<!!)`.
+
+### 3. Extract Links ✅
+- `extract_markdown_images(text)` → `re.findall(r"!\[(.*?)\]\((.*?)\)", text)`
+- `extract_markdown_links(text)` → `re.findall(r"(?<!!)\[(.*?)\]\((.*?)\)", text)` (negative lookbehind excludes images).
+
+### 4. Split Images and Links ✅
+- `split_nodes_image` / `split_nodes_link` share a helper that partitions on each `[alt](url)` or `![alt](url)` match, emitting TEXT/IMAGE/LINK nodes in order.
+
+### 5. Text to TextNodes ✅
+- `text_to_textnodes(text)` chains: images → links → `**bold**` → `_italic_` → `` `code` ``. Splitting images/links first protects their contents from delimiter splitting.
+- Test suite now has 47 tests, all passing.
