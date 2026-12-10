@@ -1,0 +1,22 @@
+# Build a Static Site Generator in Python
+
+Working through [Boot.dev's SSG course](https://www.boot.dev/courses/build-static-site-generator-python) from scratch.
+
+Course structure: 5 chapters, 26 lessons.
+
+- [ ] Chapter 1 — Static Sites (6 lessons)
+- [ ] Chapter 2 — Nodes (6 lessons)
+- [ ] Chapter 3 — Inline (5 lessons)
+- [ ] Chapter 4 — Blocks (3 lessons)
+- [ ] Chapter 5 — Website (6 lessons)
+
+## Setup
+
+```bash
+python3 --version   # 3.15.2
+bootdev status      # logged in as @nearpizza87, CLI v1.33.1
+```
+
+## Notes
+
+`NOTES.md` tracks each lesson as we go: what it asked for, what was built, and any gotchas.
