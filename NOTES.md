@@ -96,3 +96,27 @@ Note: lessons 4–6 have no CLI test (`bootdev run` reports "unsupported lesson 
 - `text_to_children(text)` reuses `text_to_textnodes()` + `text_node_to_html_node()`.
 - Paragraph lines joined with spaces; code blocks skip inline parsing (`block[4:-3]` keeps the trailing newline); quote strips `>`; lists build `li` children.
 - Test suite now has 69 tests, all passing.
+
+## Chapter 5 — Website
+
+### 1. Copy Static ✅
+- `static/` holds `index.css` and `images/tolkien.png`; `src/copy_static.py::copy_contents` recursively wipes the destination and copies everything.
+- `public/` added to `.gitignore` (later removed when output moved to `docs/`).
+
+### 2. Generate Page ✅
+- `extract_title()` in `src/blocks.py`; `template.html` and `content/index.md` added.
+- `src/generate_page.py::generate_page()` reads markdown + template, renders HTML, injects title/content, writes output.
+- `main.sh` now generates the site then serves it with `python3 -m http.server 8888 --bind ::`.
+
+### 3. More Pages ✅
+- Added `content/blog/{glorfindel,tom,majesty}/index.md`, `content/contact/index.md`, and three images in `static/images/`.
+
+### 4. Generate Pages Recursively ✅
+- `generate_pages_recursive()` crawls `content/` and mirrors the tree into the output directory with `.md` → `.html`.
+
+### 5. Deploy to the Internet ✅
+- `main.py` takes optional basepath from `sys.argv[1]` (default `/`); links/srcs prefixed with it.
+- `build.sh` runs `python3 src/main.py "/bootdev-ssg-python/"`; output dir is `docs/` (committed, serves as GitHub Pages source), not `public/`.
+- Repo made public; GitHub Pages enabled from `main` / `docs`.
+- Live site: https://winstoncheong.github.io/bootdev-ssg-python/
+- CLI `base_url` pointed at live URL for the tests, then reset.
